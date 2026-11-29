@@ -6,6 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![GUI: Streamlit](https://img.shields.io/badge/GUI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](app/README.md)
 [![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)](Dockerfile)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24640452.svg)](https://doi.org/10.5281/zenodo.24640452)
 
 📖 **Documentation:** <https://akhilvaidya91.github.io/QualiVec/>
 

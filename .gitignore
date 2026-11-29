@@ -10,3 +10,6 @@ wheels/
 .venv
 *.pdf
 *.csv
+
+# Sphinx build output
+docs/build/

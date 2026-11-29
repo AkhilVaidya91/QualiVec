@@ -1,6 +1,20 @@
 # QualiVec
 
-**QualiVec** is a Python library for scalable qualitative content analysis powered by Large Language Model (LLM) embeddings. It bridges qualitative content analysis with machine learning by leveraging the semantic understanding capabilities of Large Language Models. Instead of relying on simple keyword matching or manually coding large datasets, QualiVec uses embedding vectors to capture semantic meaning and perform classification based on similarity to reference vectors.
+[![Tests](https://github.com/AkhilVaidya91/QualiVec/actions/workflows/tests.yml/badge.svg)](https://github.com/AkhilVaidya91/QualiVec/actions/workflows/tests.yml)
+[![Docs](https://github.com/AkhilVaidya91/QualiVec/actions/workflows/docs.yml/badge.svg)](https://akhilvaidya91.github.io/QualiVec/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![GUI: Streamlit](https://img.shields.io/badge/GUI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](app/README.md)
+[![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)](Dockerfile)
+
+📖 **Documentation:** <https://akhilvaidya91.github.io/QualiVec/>
+
+**QualiVec** is a Python package for scalable qualitative content analysis powered by Large Language Model (LLM) embeddings. It includes:
+
+- **A library for modular use:** independent components for data loading, sampling, embedding, semantic matching, classification, evaluation and threshold optimization that you can combine in your own code.
+- **A simple GUI application:** a Streamlit web app that runs the full workflow in your browser without writing code.
+
+QualiVec bridges qualitative content analysis with machine learning by leveraging the semantic understanding capabilities of Large Language Models. Instead of relying on simple keyword matching or manually coding large datasets, QualiVec uses embedding vectors to capture semantic meaning and perform classification based on similarity to reference vectors.
 
 Key features:
 - LLM-based embedding generation
@@ -16,17 +30,21 @@ Key features:
 
 ## 💻 Installation
 
+Requires Python 3.12+.
+
 ```bash
-pip install qualivec
+pip install git+https://github.com/AkhilVaidya91/QualiVec.git
 ```
 
-For development installation:
+For development installation (with test and docs extras):
 
 ```bash
 git clone https://github.com/AkhilVaidya91/QualiVec.git
-cd qualivec
-pip install -e .
+cd QualiVec
+pip install -e ".[dev,docs]"
 ```
+
+> **Tip:** On machines without a GPU, run `pip install torch --index-url https://download.pytorch.org/whl/cpu` first for a much smaller install.
 
 ## 🖥️ Interactive Demo
 
@@ -707,6 +725,10 @@ class Classifier:
 
 7. **Out-of-Domain Detection**: Use the "Other" class (when similarity is below threshold) to identify texts that might need new reference vectors.
 
+## 🤝 Contributing
+
+Contributions are welcome! Please read the [Contributing Guide](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md). To report a security vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

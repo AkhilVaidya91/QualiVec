@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 340" width="910" height="340" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/>
+    </marker>
+    <style>
+      .box  { fill: #edf2ff; stroke: #3b5bdb; stroke-width: 1.5; }
+      .data { fill: #fff9db; stroke: #f08c00; stroke-width: 1.5; }
+      .out  { fill: #ebfbee; stroke: #2f9e44; stroke-width: 1.5; }
+      .oth  { fill: #f1f3f5; stroke: #868e96; stroke-width: 1.5; }
+      .tune { fill: #fff0f6; stroke: #c2255c; stroke-width: 1.5; }
+      .t    { fill: #212529; text-anchor: middle; }
+      .s    { fill: #495057; text-anchor: middle; font-size: 11px; }
+      .lbl  { fill: #495057; font-size: 11px; }
+      .ln   { stroke: #495057; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #c2255c; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+      .lane { fill: #868e96; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="910" height="340" rx="12" fill="#ffffff"/>
+
+  <!-- lane labels -->
+  <text class="lane" x="20" y="22">1 · BUILD REFERENCE VECTORS</text>
+  <text class="lane" x="20" y="142">2 · CLASSIFY CORPUS</text>
+  <text class="lane" x="380" y="262">3 · TUNE &amp; EVALUATE</text>
+
+  <!-- Row 1 -->
+  <rect class="data" x="20" y="32" width="150" height="54" rx="8"/>
+  <text class="t" x="95" y="55">Reference data</text>
+  <text class="s" x="95" y="73">class + example text</text>
+
+  <rect class="box" x="200" y="32" width="150" height="54" rx="8"/>
+  <text class="t" x="275" y="55">EmbeddingModel</text>
+  <text class="s" x="275" y="73">HuggingFace / Gemini</text>
+
+  <rect class="box" x="380" y="32" width="150" height="54" rx="8"/>
+  <text class="t" x="455" y="55">Reference vectors</text>
+  <text class="s" x="455" y="73">semantic anchors</text>
+
+  <path class="ln" d="M 170 59 L 198 59"/>
+  <path class="ln" d="M 350 59 L 378 59"/>
+
+  <!-- Row 2 -->
+  <rect class="data" x="20" y="152" width="150" height="54" rx="8"/>
+  <text class="t" x="95" y="175">Corpus</text>
+  <text class="s" x="95" y="193">texts to classify</text>
+
+  <rect class="box" x="200" y="152" width="150" height="54" rx="8"/>
+  <text class="t" x="275" y="175">EmbeddingModel</text>
+  <text class="s" x="275" y="193">same model</text>
+
+  <rect class="box" x="380" y="152" width="150" height="54" rx="8"/>
+  <text class="t" x="455" y="175">SemanticMatcher</text>
+  <text class="s" x="455" y="193">cosine similarity</text>
+
+  <rect class="box" x="560" y="152" width="150" height="54" rx="8"/>
+  <text class="t" x="635" y="175">score ≥ threshold?</text>
+  <text class="s" x="635" y="193">best match per text</text>
+
+  <rect class="out" x="740" y="126" width="150" height="44" rx="8"/>
+  <text class="t" x="815" y="153">Predicted class</text>
+
+  <rect class="oth" x="740" y="188" width="150" height="44" rx="8"/>
+  <text class="t" x="815" y="215">"Other"</text>
+
+  <path class="ln" d="M 170 179 L 198 179"/>
+  <path class="ln" d="M 350 179 L 378 179"/>
+  <path class="ln" d="M 455 86 L 455 150"/>
+  <path class="ln" d="M 530 179 L 558 179"/>
+  <path class="ln" d="M 710 170 L 738 150"/>
+  <path class="ln" d="M 710 188 L 738 208"/>
+  <text class="lbl" x="716" y="150">yes</text>
+  <text class="lbl" x="718" y="214">no</text>
+
+  <!-- Row 3 -->
+  <rect class="data" x="380" y="272" width="150" height="54" rx="8"/>
+  <text class="t" x="455" y="295">Labeled sample</text>
+  <text class="s" x="455" y="313">via Sampler + manual coding</text>
+
+  <rect class="tune" x="560" y="272" width="150" height="54" rx="8"/>
+  <text class="t" x="635" y="295">ThresholdOptimizer</text>
+  <text class="s" x="635" y="313">+ Evaluator (bootstrap CIs)</text>
+
+  <path class="ln" d="M 530 299 L 558 299"/>
+  <path class="dash" d="M 635 272 L 635 208"/>
+  <text class="lbl" x="642" y="245">sets optimal threshold</text>
+</svg>
